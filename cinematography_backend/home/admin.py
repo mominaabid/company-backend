@@ -2,7 +2,7 @@
 
 from django.contrib import admin
 from django.utils.html import format_html
-from .models import HomeHero, HomeStat, HomeIntro, HomeSkill, HomeService, HomeProcess, HomeTool, HomeFAQ, HomeCTA
+from .models import HomeHero, HomeStat, HomeIntro, HomeService, HomeProcess, HomeTool, HomeFAQ, HomeCTA
 
 @admin.register(HomeHero)
 class HomeHeroAdmin(admin.ModelAdmin):
@@ -71,22 +71,6 @@ class HomeIntroAdmin(admin.ModelAdmin):
         return "No image"
     image_preview.short_description = 'Image Preview'
 
-@admin.register(HomeSkill)
-class HomeSkillAdmin(admin.ModelAdmin):
-    list_display = ['title', 'icon', 'order', 'is_active']
-    list_filter = ['is_active', 'icon']
-    search_fields = ['title', 'description']
-    list_editable = ['order', 'is_active']
-
-    fieldsets = (
-        ('Skill Information', {
-            'fields': ('title', 'description', 'icon')
-        }),
-        ('Display Settings', {
-            'fields': ('order', 'is_active')
-        }),
-    )
-
 @admin.register(HomeService)
 class HomeServiceAdmin(admin.ModelAdmin):
     list_display = ['title', 'icon', 'order', 'is_active']
@@ -153,7 +137,7 @@ class HomeFAQAdmin(admin.ModelAdmin):
 
 @admin.register(HomeCTA)
 class HomeCTAAdmin(admin.ModelAdmin):
-    list_display = ['title', 'is_active', 'updated_at']
+    list_display = ['title', 'button_text', 'is_active', 'updated_at']
     list_filter = ['is_active']
     search_fields = ['title', 'description']
     list_editable = ['is_active']
